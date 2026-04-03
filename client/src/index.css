@@ -1,0 +1,323 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #05080c;
+  color: rgba(226, 232, 240, 0.96);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* 深空背景 + 网格 */
+.sci-fi-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% -20%, rgba(34, 211, 238, 0.12), transparent 55%),
+    radial-gradient(ellipse 80% 50% at 100% 100%, rgba(167, 139, 250, 0.08), transparent 45%),
+    radial-gradient(ellipse 60% 40% at 0% 80%, rgba(52, 211, 153, 0.05), transparent 40%),
+    linear-gradient(180deg, #05080c 0%, #0a1018 40%, #06090e 100%);
+}
+
+.sci-fi-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 40%, black 20%, transparent 75%);
+}
+
+/* 极淡扫描线 */
+.sci-fi-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    transparent 0,
+    transparent 3px,
+    rgba(0, 0, 0, 0.18) 3px,
+    rgba(0, 0, 0, 0.18) 4px
+  );
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+}
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  width: 100%;
+  max-width: 1480px;
+  box-sizing: border-box;
+  padding: 5px clamp(1px, 0.3vw, 3px);
+  margin: 0 auto;
+}
+
+/* 玻璃卡片 */
+.sci-fi-glass-card.ant-card {
+  background: rgba(12, 18, 32, 0.58) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(34, 211, 238, 0.22) !important;
+  border-radius: 12px !important;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 12px 48px rgba(0, 0, 0, 0.45),
+    0 0 80px rgba(34, 211, 238, 0.06);
+}
+
+.sci-fi-glass-card.ant-card .ant-card-body {
+  padding: 6px 4px !important;
+}
+
+/* 表格行悬浮：outline 直接画整行外框，不受列分隔线/fixed阴影干扰 */
+.app-main-table-wrap .ant-table-tbody > tr:hover {
+  outline: 1px solid rgba(34, 211, 238, 0.7);
+  outline-offset: -1px;
+  filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.25));
+}
+
+/* 主列表：顶栏左右分布；仅下方表格表头居中 */
+.app-main-stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1.1vw, 11px);
+  width: 100%;
+  min-width: 0;
+}
+
+.app-main-header-row.ant-space {
+  width: 100%;
+}
+
+.app-main-search {
+  max-width: min(100%, 520px);
+}
+
+.app-main-search .ant-input-group,
+.app-main-search .ant-input-affix-wrapper {
+  width: 100%;
+}
+
+.app-main-table-wrap {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.app-main-table-wrap .ant-table-thead > tr > th,
+.app-main-table-wrap .ant-table-tbody > tr > td {
+  text-align: center !important;
+  vertical-align: middle;
+}
+
+/* 帐号/用户名/手机列内 Space.Compact 占满宽时，内容整体居中 */
+.app-main-table-wrap .ant-table-tbody > tr > td .ant-space {
+  justify-content: center;
+}
+
+.sci-fi-title {
+  margin: 0 !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.06em;
+  background: linear-gradient(105deg, #e2e8f0 0%, #22d3ee 45%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  text-shadow: 0 0 40px rgba(34, 211, 238, 0.25);
+}
+
+.sci-fi-subtitle {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+}
+
+.status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 3px;
+  margin-bottom: 3px;
+  padding: 3px 4px;
+  border-radius: 8px;
+  background: rgba(8, 12, 22, 0.55);
+  border: 1px solid rgba(34, 211, 238, 0.15);
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.25);
+}
+
+.sci-fi-tag.ant-tag {
+  margin: 0;
+  border-color: rgba(34, 211, 238, 0.35);
+  background: rgba(34, 211, 238, 0.08);
+  color: #a5f3fc;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.12);
+}
+
+.sci-fi-tag--violet.ant-tag {
+  border-color: rgba(167, 139, 250, 0.4);
+  background: rgba(167, 139, 250, 0.1);
+  color: #ddd6fe;
+  box-shadow: 0 0 12px rgba(167, 139, 250, 0.12);
+}
+
+.sci-fi-tag--amber.ant-tag {
+  border-color: rgba(251, 191, 36, 0.4);
+  background: rgba(251, 191, 36, 0.08);
+  color: #fde68a;
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.1);
+}
+
+/* 主按钮霓虹感增强 */
+.sci-fi-primary-btn.ant-btn-primary {
+  box-shadow:
+    0 0 16px rgba(34, 211, 238, 0.4),
+    0 0 32px rgba(34, 211, 238, 0.15);
+}
+
+.username-copy-cell {
+  display: inline-block;
+  max-width: 100%;
+  padding: 2px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #e2e8f0;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.username-copy-cell:hover {
+  background-color: rgba(34, 211, 238, 0.14);
+  color: #67e8f9;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.2);
+}
+
+.password-reveal {
+  display: inline-block;
+  max-width: min(260px, 100%);
+  vertical-align: middle;
+  cursor: pointer;
+  padding: 2px 8px;
+  border-radius: 4px;
+  transition:
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.password-reveal:hover {
+  background-color: rgba(34, 211, 238, 0.14);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.18);
+}
+
+.password-reveal__masked,
+.password-reveal__plain {
+  font-family: 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.password-reveal:hover .password-reveal__plain {
+  color: #e2e8f0;
+}
+
+.password-reveal__plain {
+  display: none;
+  word-break: break-all;
+}
+
+.password-reveal:hover .password-reveal__masked {
+  display: none;
+}
+
+.password-reveal:hover .password-reveal__plain {
+  display: inline;
+}
+
+.modal-delete-zone {
+  margin-top: 2px;
+  padding-top: 3px;
+  border-top: 1px solid rgba(34, 211, 238, 0.15);
+}
+
+/* 弹窗内：登录方式钥匙开关（描边 / 选中发亮） */
+.login-key-toggle {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  color: rgba(203, 213, 225, 0.95);
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.login-key-toggle:hover {
+  border-color: rgba(34, 211, 238, 0.65);
+  color: #a5f3fc;
+}
+
+.login-key-toggle--on {
+  border-color: rgba(34, 211, 238, 0.95);
+  background: rgba(34, 211, 238, 0.28);
+  color: #ecfeff;
+  box-shadow:
+    0 0 18px rgba(34, 211, 238, 0.55),
+    inset 0 0 14px rgba(34, 211, 238, 0.18);
+}
+
+.login-key-icon {
+  width: 17px;
+  height: 17px;
+  display: block;
+  object-fit: contain;
+  filter: brightness(0) invert(88%) sepia(22%) saturate(1205%) hue-rotate(148deg);
+}
+
+.login-key-toggle--on .login-key-icon {
+  filter: brightness(0) invert(96%) sepia(12%) saturate(1205%) hue-rotate(148deg)
+    drop-shadow(0 0 6px rgba(34, 211, 238, 0.75));
+}
+
+/* 表格内：与弹窗同图，略小 */
+.login-key-mark {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  object-fit: contain;
+  display: block;
+  filter: brightness(0) invert(88%) sepia(22%) saturate(1205%) hue-rotate(148deg);
+}
+
+/* 弹窗内：帐号/用户名/手机 — Space.Compact + 钥匙 */
+.entry-field-compact {
+  width: 100% !important;
+}
+
+.entry-field-compact .ant-form-item:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}

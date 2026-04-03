@@ -1,0 +1,5 @@
+node_modules/
+dist/
+server/passwords.db
+*.log
+.DS_Store

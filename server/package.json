@@ -1,0 +1,13 @@
+{
+  "name": "password-manager-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test crypto.test.js body.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "sqlite3": "^5.1.7"
+  }
+}
