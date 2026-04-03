@@ -57,9 +57,10 @@ body {
   z-index: 1;
   min-height: 100vh;
   width: 100%;
-  max-width: 1480px;
+  /* 宽屏左右留白再减半（相对 1700 档约 +110px 内容宽 @1920） */
+  max-width: min(100%, 1810px);
   box-sizing: border-box;
-  padding: 5px clamp(1px, 0.3vw, 3px);
+  padding: 0 clamp(1px, 0.4vw, 3px);
   margin: 0 auto;
 }
 
@@ -77,21 +78,49 @@ body {
 }
 
 .sci-fi-glass-card.ant-card .ant-card-body {
-  padding: 6px 4px !important;
+  padding: 1.5px 1px !important;
 }
 
-/* 表格行悬浮：outline 直接画整行外框，不受列分隔线/fixed阴影干扰 */
+/*
+ * 表格行悬浮：不要整行填充变色；整圈描边 = 每格上/下边 + 首格左 + 末格右（不画中间竖线）。
+ */
 .app-main-table-wrap .ant-table-tbody > tr:hover {
-  outline: 1px solid rgba(34, 211, 238, 0.7);
-  outline-offset: -1px;
-  filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.25));
+  position: relative;
+  z-index: 2;
+}
+
+.app-main-table-wrap .ant-table-tbody > tr > td {
+  background: rgba(12, 18, 32, 0.58) !important;
+  border-bottom-color: rgba(34, 211, 238, 0.08) !important;
+}
+
+.app-main-table-wrap .ant-table-tbody > tr:hover > td {
+  border-top: 1px solid rgba(34, 211, 238, 0.75) !important;
+  border-bottom: 1px solid rgba(34, 211, 238, 0.75) !important;
+}
+
+.app-main-table-wrap .ant-table-tbody > tr:hover > td:first-child {
+  border-left: 1px solid rgba(34, 211, 238, 0.75) !important;
+}
+
+.app-main-table-wrap .ant-table-tbody > tr:hover > td:last-child {
+  border-right: 1px solid rgba(34, 211, 238, 0.75) !important;
+}
+
+.app-main-table-wrap .ant-table-body {
+  padding-bottom: 1px;
+}
+
+.app-main-table-wrap .ant-table-thead > tr > th.ant-table-cell-fix-left,
+.app-main-table-wrap .ant-table-thead > tr > th.ant-table-cell-fix-right {
+  background: rgba(8, 12, 22, 0.92) !important;
 }
 
 /* 主列表：顶栏左右分布；仅下方表格表头居中 */
 .app-main-stack {
   display: flex;
   flex-direction: column;
-  gap: clamp(6px, 1.1vw, 11px);
+  gap: clamp(1.5px, 0.275vw, 2.75px);
   width: 100%;
   min-width: 0;
 }
@@ -149,8 +178,8 @@ body {
   flex-wrap: wrap;
   align-items: center;
   gap: 2px 3px;
-  margin-bottom: 3px;
-  padding: 3px 4px;
+  margin-bottom: 0.75px;
+  padding: 0.75px 1px;
   border-radius: 8px;
   background: rgba(8, 12, 22, 0.55);
   border: 1px solid rgba(34, 211, 238, 0.15);
@@ -248,10 +277,25 @@ body {
   display: inline;
 }
 
-.modal-delete-zone {
-  margin-top: 2px;
-  padding-top: 3px;
-  border-top: 1px solid rgba(34, 211, 238, 0.15);
+/* 条目弹窗 footer：删除与取消/保存同一行，与表单 label 区左缘对齐 */
+.entry-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+.entry-modal-footer__start {
+  flex: 0 0 auto;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+}
+.entry-modal-footer__actions {
+  flex: 0 0 auto;
+  margin-left: auto;
 }
 
 /* 弹窗内：登录方式钥匙开关（描边 / 选中发亮） */
@@ -320,4 +364,10 @@ body {
 .entry-field-compact .ant-form-item:first-child {
   flex: 1 1 auto;
   min-width: 0;
+}
+
+/* Modal 遮罩：毛玻璃模糊背景 */
+.ant-modal-mask {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }

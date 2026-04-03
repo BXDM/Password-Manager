@@ -520,7 +520,7 @@ export default function App() {
                 width: '100%',
                 justifyContent: 'space-between',
                 flexWrap: 'wrap',
-                gap: 12,
+                gap: 3,
               }}
             >
               <div>
@@ -572,19 +572,38 @@ export default function App() {
         <Modal
           title={editing ? '编辑条目' : '新增条目'}
           open={modalOpen}
-          onOk={handleSubmit}
           onCancel={() => setModalOpen(false)}
           destroyOnHidden
+          centered
           width={640}
-          okText="保存"
-          cancelText="取消"
+          footer={
+            <div className="entry-modal-footer">
+              <div className="entry-modal-footer__start">
+                {editing ? (
+                  <Button
+                    danger
+                    icon={<DeleteOutlined />}
+                    onClick={() => handleDelete(editing, { closeModal: true })}
+                  >
+                    删除此条目
+                  </Button>
+                ) : null}
+              </div>
+              <Space className="entry-modal-footer__actions">
+                <Button onClick={() => setModalOpen(false)}>取消</Button>
+                <Button type="primary" onClick={handleSubmit}>
+                  保存
+                </Button>
+              </Space>
+            </div>
+          }
         >
         <Form
           form={form}
           layout="horizontal"
           labelCol={{ flex: '0 0 88px' }}
           wrapperCol={{ flex: '1 1 auto' }}
-          labelAlign="right"
+          labelAlign="left"
           colon={false}
           style={{ marginTop: 4 }}
           autoComplete="off"
@@ -672,17 +691,6 @@ export default function App() {
             <Input.TextArea rows={3} placeholder="可选" autoComplete="off" />
           </Form.Item>
         </Form>
-        {editing ? (
-          <div className="modal-delete-zone">
-            <Button
-              danger
-              icon={<DeleteOutlined />}
-              onClick={() => handleDelete(editing, { closeModal: true })}
-            >
-              删除此条目
-            </Button>
-          </div>
-        ) : null}
         </Modal>
       </div>
     </>

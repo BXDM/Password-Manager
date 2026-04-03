@@ -30,7 +30,6 @@ export default function VaultEntry({ mode, onSuccess }) {
       <div
         className="app-shell"
         style={{
-          padding: '5px 2.5px',
           maxWidth: 440,
           margin: '0 auto',
           minHeight: '100vh',
